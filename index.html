@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéMatch | Catalogue de films</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#" class="logo">🎬 CinéMatch</a>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Rechercher un film..."
+          aria-label="Rechercher un film"
+        >
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- Loader -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Chargement des films...</p>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div id="error-message" class="error-message hidden">
+      <p>⚠️ Une erreur est survenue lors du chargement des films. Veuillez réessayer.</p>
+      <button id="retry-btn">Réessayer</button>
+    </div>
+
+    <!-- Favoris -->
+    <section id="favorites-section" class="favorites-section hidden">
+      <h2>Mes favoris</h2>
+      <div id="favorites-grid" class="movies-grid">
+        <!-- Cartes favoris générées dynamiquement en JS -->
+      </div>
+    </section>
+
+    <!-- Grille des films -->
+    <section>
+      <h2 id="movies-section-title">Films populaires</h2>
+      <div id="movies-grid" class="movies-grid">
+        <!-- Cartes films générées dynamiquement en JS -->
+      </div>
+
+      <!-- Pagination -->
+      <div id="pagination" class="pagination">
+        <button id="prev-page">← Précédent</button>
+        <span id="page-indicator">Page 1</span>
+        <button id="next-page">Suivant →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODALE DE DETAILS ===== -->
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <div id="movie-modal" class="movie-modal hidden">
+    <button id="modal-close" class="modal-close" aria-label="Fermer">&times;</button>
+    <div class="modal-content">
+      <img id="modal-poster" src="" alt="">
+      <div class="modal-info">
+        <h2 id="modal-title"></h2>
+        <p id="modal-release-date" class="modal-meta"></p>
+        <span id="modal-rating" class="modal-rating"></span>
+        <div id="modal-genres" class="modal-genres"></div>
+        <p id="modal-overview" class="modal-overview"></p>
+        <button id="modal-favorite-btn" class="favorite-btn">🤍 Ajouter aux favoris</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 CinéMatch — Projet de fin de module JS, Akieni Academy</p>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script type="module" src="script/main.js"></script>
+
+</body>
+</html>
